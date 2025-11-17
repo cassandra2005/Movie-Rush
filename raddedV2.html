@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recently Added - Movie Rush</title>
+  <link rel="stylesheet" href="final.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white font-sans m-0 h-screen">
+
+  <!-- Navigation Bar -->
+  <div class="flex items-center bg-black bg-opacity-60 p-4 px-10">
+    <h2 class="title">
+      <img class="timg rounded-full" 
+      src="https://scontent.fceb2-2.fna.fbcdn.net/v/t1.15752-9/553537584_786822497473299_1589165799844713864_n.jpg" 
+      width="50" alt="logo" />
+    </h2>
+
+    <h1 class="text-red-600 text-5xl font-bold pl-2 pr-14">MOVIE RUSH</h1>
+
+    <div>
+      <a href="homepageV2.html" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Home</a>
+      <a href="movies.html" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Movies</a>
+      <a href="genre.html" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Genre</a>
+      <a href="#" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Films</a>
+      <a href="raddedV2.html" class="text-cyan-400 no-underline ml-4 text-lg font-bold">Recently Added</a>
+      <a href="mlistv2.html" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">My List</a>
+
+      <input
+  type="text"
+  id="searchInput"
+  placeholder="Search..."
+  class="mclass=ml-10 px-1.5 py-1 rounded text-black text-sm outline-none"
+
+
+/>
+<button
+  onclick="searchMovie()"
+  class="ml-1 bg-cyan-400 px-2 py-1 rounded text-black text-sm font-bold hover:bg-cyan-500 transition">
+  Search
+</button>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <!-- Recently Added Section -->
+  <h2 class="pl-5 text-2xl font-bold pt-5">Recently Added</h2>
+
+  <div class="flex justify-start gap-8 flex-wrap p-8 pb-20 bg-gray-900">
+
+    <!-- Movie Card Template -->
+    <!-- Each movie uses w-[180px] and h-[260px] for same-size posters -->
+
+    <!-- One Battle After Another -->
+    <div class="movie-card w-[180px]">
+      <img src="https://m.media-amazon.com/images/M/MV5BMzBkZmQ0NjMtNTZlMy00ZjdlLTg5ODUtYWFlNGM0YzE3MTg0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+           alt="One Battle After Another"
+           class="rounded-lg shadow-lg hover:scale-105 transition w-[180px] h-[260px] object-cover">
+      <div class="movie-title mt-2 font-semibold text-center">One Battle After Another</div>
+    </div>
+
+    <!-- Playdate -->
+    <div class="movie-card w-[180px]">
+      <img src="https://m.media-amazon.com/images/M/MV5BNWQ4N2Y5YjYtNGE1Ni00YWExLWIzNDYtMmM2ZTc0OGJmMDA1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+           alt="Playdate"
+           class="rounded-lg shadow-lg hover:scale-105 transition w-[180px] h-[260px] object-cover">
+      <div class="movie-title mt-2 font-semibold text-center">Playdate</div>
+    </div>
+
+    <!-- Predator: Badlands (labeled Dune by you) -->
+    <div class="movie-card w-[180px]">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU7JGDbV1HTNLNBMj61o9XWZjfkrDmHgKT5OhmL0z4KvSyf2NGQelNXb3bcLgeN66inAzWQQ&s=10"
+           alt="Predator Badlands"
+           class="rounded-lg shadow-lg hover:scale-105 transition w-[180px] h-[260px] object-cover">
+      <div class="movie-title mt-2 font-semibold text-center">Dune</div>
+    </div>
+
+    <!-- War of the Worlds -->
+    <div class="movie-card w-[180px]">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT4_OQaPHgN-fD5DykCk9mmYAi48ZvovYWKg7Mk8PKU9S_ilD2gHPcGuw4vSz82NP6jgDJ&s=10"
+           alt="War of the Worlds"
+           class="rounded-lg shadow-lg hover:scale-105 transition w-[180px] h-[260px] object-cover">
+      <div class="movie-title mt-2 font-semibold text-center">War of the Worlds</div>
+    </div>
+
+    <!-- The Dark Knight -->
+    <div class="movie-card w-[180px]">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxsc3y8f6axKrxHKlFnRaVaByZd9GxgIxdvmurQxJtrby1y05lW1SG0mOnNpwTq90m_pAIjw&s=10"
+           alt="The Dark Knight"
+           class="rounded-lg shadow-lg hover:scale-105 transition w-[180px] h-[260px] object-cover">
+      <div class="movie-title mt-2 font-semibold text-center">The Dark Knight</div>
+    </div>
+
+    <!-- Tenet -->
+    <div class="movie-card w-[180px]">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRczMvnhGRqIs0IjUG9RZpBAt9cuv4XX1q6uLQXAuTw0OE9h8l-CDa-ovRK4DgNrtUDk58z-Q&s=10"
+           alt="Tenet"
+           class="rounded-lg shadow-lg hover:scale-105 transition w-[180px] h-[260px] object-cover">
+      <div class="movie-title mt-2 font-semibold text-center">Tenet</div>
+    </div>
+
+    <!-- Interstellar -->
+    <div class="movie-card w-[180px]">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE1beX5NmDZEd_vN2gja1SCmN6RW7kMwb_xsx9nHrHseAadgMQIFvIs1V8Hy7aG7flV_Tt2g&s=10"
+           alt="Interstellar"
+           class="rounded-lg shadow-lg hover:scale-105 transition w-[180px] h-[260px] object-cover">
+      <div class="movie-title mt-2 font-semibold text-center">Interstellar</div>
+    </div>
+
+  </div>
+
+</body>
+</html>               
+

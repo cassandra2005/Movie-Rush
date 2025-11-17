@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Rush - Settings</title>
+  <link rel="stylesheet" href="final.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans m-0 min-h-screen">
+
+
+  <!-- Navbar -->
+  <div class="flex items-center bg-black bg-opacity-60 p-4 px-10 relative">
+    <div class="relative mr-4">
+      <input type="checkbox" id="dropdownToggle" class="hidden peer" />
+      <label for="dropdownToggle" class="cursor-pointer">
+        <img
+          class="timg rounded-full"
+          src="logo.jpg"
+          width="50"
+          alt="logo"
+        />
+      </label>
+      <div class="absolute left-0 mt-2 w-48 bg-gray-800 text-white rounded shadow-lg opacity-0 invisible peer-checked:opacity-100 peer-checked:visible transition-opacity duration-300 z-50">
+        <a href="settings.html" class="block px-4 py-2 hover:bg-gray-700">Settings</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-700">Profile</a>
+        <a href="#" class="block px-4 py-2 hover:bg-gray-700">Logout</a>
+      </div>
+    </div>
+
+
+    <h1 class="text-red-600 text-5xl font-bold pl-2 pr-14">MOVIE RUSH</h1>
+
+
+    <div class="flex items-center">
+      <a href="index.html" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Home</a>
+      <a href="#" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Movies</a>
+      <input type="text" placeholder="Search..." class="ml-4 px-2 py-1 rounded text-black text-sm outline-none" />
+      <button class="ml-1 bg-cyan-400 px-2 py-1 rounded text-black text-sm font-bold hover:bg-cyan-500 transition">
+        Search
+      </button>
+    </div>
+  </div>
+
+
+  <!-- Settings Section -->
+  <div class="max-w-4xl mx-auto p-8">
+    <h1 class="text-4xl font-bold text-red-600 mb-6">Settings</h1>
+
+
+    <!-- Preferences -->
+    <div class="bg-gray-800 p-6 rounded-lg shadow-md mb-6">
+      <h2 class="text-2xl font-semibold mb-4">Preferences</h2>
+      <div class="flex flex-col gap-4">
+        <label class="flex items-center gap-2">
+          <input type="checkbox" class="accent-cyan-400" />
+          Dark Mode
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" class="accent-cyan-400" />
+          Autoplay Trailers
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" class="accent-cyan-400" />
+          Subtitles On/Off
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" class="accent-cyan-400" />
+          Notifications
+        </label>
+      </div>
+    </div>
+
+
+    <!-- Video Settings -->
+    <div class="bg-gray-800 p-6 rounded-lg shadow-md mb-6">
+      <h2 class="text-2xl font-semibold mb-4">Video Settings</h2>
+      <div class="flex flex-col gap-4">
+        <label class="flex flex-col">
+          Language
+          <select class="mt-1 px-3 py-2 rounded text-black">
+            <option>English</option>
+            <option>Japanese</option>
+            <option>Korean</option>
+            <option>Chinese</option>
+          </select>
+        </label>
+        <label class="flex flex-col">
+          Video Quality
+          <select class="mt-1 px-3 py-2 rounded text-black">
+            <option>Auto</option>
+            <option>1080p</option>
+            <option>720p</option>
+            <option>480p</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+
+    <!-- Actions -->
+    <div class="flex gap-4">
+      <button class="bg-cyan-400 hover:bg-cyan-500 px-6 py-3 rounded text-black font-bold transition">
+        Save Changes
+      </button>
+      <button class="bg-red-600 hover:bg-red-700 px-6 py-3 rounded text-white font-bold transition">
+        Reset Settings
+      </button>
+    </div>
+  </div>
+
+
+</body>
+</html>
+
+
+

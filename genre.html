@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Rush</title>
+  <style>
+    body {
+  background-color: #121212;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  height: 100vh;
+}
+
+
+/* Hero background (with fading Demon Slayer image) */
+.align {
+  color: azure;
+  padding-top: 170px;
+  padding-bottom: 0;
+  padding-left: 70px;
+  height: 400px; /* matches image size */
+  background-image:  
+    linear-gradient(to top, rgba(18, 18, 18, 0) 60%, #121212 100%),
+    linear-gradient(to right, rgba(18, 18, 18, 0) 60%, #121212 100%),
+    linear-gradient(to left, rgba(18, 18, 18, 0) 60%, #121212 100%),
+    linear-gradient(to bottom, rgba(18, 18, 18, 0) 60%, #121212 100%),
+    url(https://comicbook.com/wp-content/uploads/sites/4/2025/05/Demon-Slayer-Infinity-Castle-Movie-Poster-Akaza-Tanjiro.jpg);
+  background-repeat: no-repeat;
+  background-size:cover;
+  background-position: top center;
+}
+
+
+
+
+/* Navigation bar
+.navbar {
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 15px 40px;
+} */
+
+
+.navbar h1 {
+  color: red;
+  margin: 0;
+  font-size: 50px;
+  font-weight: bold;
+  padding-left: 10px;
+  padding-right: 60px;
+}
+
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 30px;
+  font-size: 25px;
+  transition: color 0.3s;
+}
+
+
+.navbar a:hover {
+  color: aqua;
+}
+
+
+.timg {
+  border-radius: 50px;
+}
+
+
+.button1 {
+  background-color: aqua;
+  font-size: larger;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+
+.button1:hover {
+  background-color: #00cccc;
+}
+
+
+/* Movie container, tailwind
+.container {
+ display: flex;
+  justify-content: left;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 50px;
+  background-color: #121212;
+ } */
+
+
+
+
+/* Movie cards*/
+.movie-card {
+  width: 160px;
+  height: 220px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+
+.movie-card:hover {
+  transform: scale(1.05);
+}
+
+
+.movie-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.movie-title {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+
+  </style>
+
+  <link rel="stylesheet" href="final.css" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans m-0 h-screen">
+
+
+  <!-- Navigation Bar -->
+  <div class="flex items-center bg-black bg-opacity-60 p-4 px-10">
+    <h2 class="title">
+   <img class="timg rounded-full" src="https://scontent.fceb2-2.fna.fbcdn.net/v/t1.15752-9/553537584_786822497473299_1589165799844713864_n.jpg" width="50" alt="logo" />
+    </h2>
+    <h1 class="text-red-600 text-5xl font-bold pl-2 pr-14">MOVIE RUSH</h1>
+    <div>
+      <a href="homepageV2.html" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Home</a>
+      <a href="movies.html" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Movies</a>
+      <a href="genre.html" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Genre</a>
+      <a href="#" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Films</a>
+      <a href="raddedV2.html" class="text-white no-underline ml-4 text-lg hover:text-cyan-400 transition-colors duration-300">Recently Added</a>
+      <a href="mlistv2.html" class="text-white no-underline ml-4 text-lg pr-6 hover:text-cyan-400 transition-colors duration-300">My List</a>
+    <input
+  type="text"
+  id="searchInput"
+  placeholder="Search..."
+  class="mclass=ml-10 px-1.5 py-1 rounded text-black text-sm outline-none"
+
+
+/>
+<button
+  onclick="searchMovie()"
+  class="ml-1 bg-cyan-400 px-2 py-1 rounded text-black text-sm font-bold hover:bg-cyan-500 transition">
+  Search
+</button>
+    </div>
+  </div>
+
+
+<!-- Trending Movies -->
+  <h2 class="pl-5 text-2xl font-bold">Action</h2>
+  <div class="flex justify-start gap-5 flex-wrap jc-left pb-50 bg-gray-900">
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/I/81p+xe8cbnL._AC_SL1500_.jpg" alt="Inception" /><div class="movie-title">Inception</div></div>
+    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE1beX5NmDZEd_vN2gja1SCmN6RW7kMwb_xsx9nHrHseAadgMQIFvIs1V8Hy7aG7flV_Tt2g&s=10" alt="Interstellar" /><div class="movie-title">Interstellar</div></div>
+    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxsc3y8f6axKrxHKlFnRaVaByZd9GxgIxdvmurQxJtrby1y05lW1SG0mOnNpwTq90m_pAIjw&s=10" alt="The Dark Knight" /><div class="movie-title">The Dark Knight</div></div>
+    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT92622M7nAFIrqBt5GsykHjZCjH8ZKu1SUSp-ROJOyltR_vufuyCTzsbiUDWxvbFVea9A-RUDm4NmmLSLWCXBsybX3ImhZDjJoVI0yDA&s=10" alt="Tenet" /><div class="movie-title">Tenet</div></div>
+    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_HfU8XK6GBU_ply9iN6s0ifVrwRP15DtYuQ&s" /><div class="movie-title">Avatar</div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8e/Dune_%282021_film%29.jpg/250px-Dune_%282021_film%29.jpg" alt="Dune" /><div class="movie-title">Dune</div></div>
+    <div class="movie-card"><img src="https://centralnews.co.za/wp-content/uploads/2025/01/MV5BYTVlNDViYWUtYmQ4Ny00Y2NhLWFjMGMtNTEyYTg5ZWNkMzhiXkEyXkFqcGc@._V1_-scaled.jpg" alt="Thunderbolts" /><div class="movie-title">Thunderbolts</div></div>
+  </div><div>
+
+
+ <h2 class="pl-5 text-2xl font-bold pt-5">Comedy</h2>
+  <div class="flex justify-start gap-5 flex-wrap jc-left pb-50 bg-gray-900">
+    <div class="movie-card"><img src="https://cdn.shopify.com/s/files/1/1057/4964/files/Home-Alone-Vintage-Movie-Poster-Original-2_299x.jpg?v=1757473396" alt="Home Alone"><div class="movie-title">Home Alone</div></div>
+    <div class="movie-card"><img src="https://cdn.shopify.com/s/files/1/1057/4964/files/10-Things-I-Hate-About-You-Vintage-Movie-Poster-Original_961455eb_299x.jpg?v=1759374461" alt="10 Things I Hate About You"><div class="movie-title">10 Things I Hate About You</div></div>
+    <div class="movie-card"><img src="https://cdn.shopify.com/s/files/1/1057/4964/files/Ghostbusters-Ghost-Busters-Vintage-Movie-Poster-Original_cce7e477_299x.jpg?v=1742266934" alt="Ghost Busters"><div class="movie-title">Ghost Busters</div></div>
+    <div class="movie-card"><img src="https://cdn.shopify.com/s/files/1/1057/4964/files/Valley-Girl-Vintage-Movie-Poster-Original_299x.jpg?v=1738907290" alt="Valley Girl"><div class="movie-title">Valley Girl</div></div>
+    <div class="movie-card"><img src="https://cdn.shopify.com/s/files/1/1057/4964/files/Bringing-Up-Baby-Vintage-Movie-Poster-Original-2_299x.jpg?v=1738913862" alt="Bringing Up Baby"><div class="movie-title">Bringing Up Baby</div></div>
+    <div class="movie-card"><img src="https://cdn.shopify.com/s/files/1/1057/4964/files/Pretty-Woman-Vintage-Movie-Poster-Original_affefbcd_299x.jpg?v=1762571063" alt="Pretty Woman"><div class="movie-title">Pretty Woman</div></div>
+    <div class="movie-card"><img src="https://cdn.shopify.com/s/files/1/1057/4964/files/Trading-Places-Vintage-Movie-Poster-Original_c382aca8_299x.jpg?v=1742535583" alt="Pretty Woman"><div class="movie-title">Trading Places</div></div>
+
+
+    </div>
+
+
+  <!-- Latest Movies -->
+<h2 class="pl-5 text-2xl font-bold pt-5">Horror</h2>
+  <div class="flex justify-start gap-5 flex-wrap jc-left pb-50 bg-gray-900">
+    <div class="movie-card"><img src="https://imgc.allpostersimages.com/img/posters/the-exorcist_u-L-Q1RLWIV0.jpg" alt="The Exorcist"><div class="movie-title">The Exorcist</div></div>
+    <div class="movie-card"><img src="https://imgc.allpostersimages.com/img/posters/trends-international-five-nights-at-freddy-s-movie-teaser-one-sheet_u-L-FAC0H00.jpg" alt="Five Nights At Freedy's"><div class="movie-title">Five Nights At Freedy's</div></div>
+    <div class="movie-card"><img src="https://imgc.allpostersimages.com/img/posters/alien-profile_u-L-FAHHG20.jpg" alt="Alien"><div class="movie-title">Alien</div></div>
+    <div class="movie-card"><img src="https://imgc.allpostersimages.com/img/posters/the-shining_u-L-PW5XB50.jpg" alt="The Shining"><div class="movie-title">The Shining</div></div>
+    <div class="movie-card"><img src="https://imgc.allpostersimages.com/img/posters/trends-international-24x36-friday-the-13th-one-sheet_u-L-FAI6620.jpg" alt="Friday The 13th"><div class="movie-title">Friday The 13th</div></div>
+    <div class="movie-card"><img src="https://imgc.allpostersimages.com/img/posters/trends-international-coraline-group_u-L-FAF9B40.jpg" alt="Coraline"><div class="movie-title">Coraline</div></div>
+    <div class="movie-card"><img src="https://imgc.allpostersimages.com/img/posters/trends-international-it-1990-one-sheet_u-L-F9TNEO0.jpg" alt="Interstellar"><div class="movie-title">IT</div></div>
+  </div>
+
+
+ 
+<h2 class="pl-5 text-2xl font-bold pt-5">Japan Series</h2>
+<div class="flex justify-start gap-5 flex-wrap jc-left pb-50 bg-gray-900">
+    <div class="movie-card"><img src="https://img.ph.my-best.com/product_images/0fd0a044b6aff447e4aedfed5f153aa4.jpg?ixlib=rails-4.3.1&q=70&lossless=0&w=800&h=800&fit=clip&s=6fc86c30770a7faf3e72fd707c973f0a" alt="Alice in Borderland"><div class="movie-title">Alice in Borderland</div></div>
+    <div class="movie-card"><img src="https://variety.com/wp-content/uploads/2024/07/Chastity-High_Main-Netfix-3x2cr-res.jpg?w=1000&h=667&crop=1" alt="Chastity High"><div class="movie-title">Chastity High</div></div>
+    <div class="movie-card"><img src="https://cdn.myanimelist.net/images/anime/5/73199.jpg" alt="Seoul Station"><div class="movie-title">Seoul Station</div></div>
+    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJfwPoqLMRTrHqpxSon35cK77kUC-8njeS8Q&s" alt="Liar Game"><div class="movie-title">Liar Game</div></div>
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/S/pv-target-images/8913f13779affc31d7a4e6520166b72045509f96db84ebceb12c405fe6cfc161.jpg" alt="Doctor X Surgeon Michiko Daion"><div class="movie-title">Doctor X – Surgeon Michiko Daimon</div></div>
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BYzlkNjU0NzUtMmNkNi00OTBiLWEyN2YtNjkxNzc0ODhkYjExXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="First Love"><div class="movie-title">First Love</div></div>
+    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm35oXXEDi2fsp2DnKIenRAlcVFI6C9KsKKRQstlkpuQ3hgIaZ" alt="Midnight Diner"><div class="movie-title">Midnight Diner</div></div>
+  </div>
+
+
+  <!-- Korean Series / K-Drama -->
+<h2 class="pl-5 text-2xl font-bold pt-5">Korean Series</h2>
+  <div class="flex justify-start gap-5 flex-wrap jc-left pb-50 bg-gray-900">
+    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7G35sWZr_98ErTTceD7EvTHSj3sZ7oCxYGInhbGsQhacX4tdEktpM8p7sRVUPF4ZNKCD_&s=10" alt="Crash Landing on You"><div class="movie-title">Crash Landing on You</div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/99/Itaewon_Class.jpg/250px-Itaewon_Class.jpg" alt="Itaewon Class"><div class="movie-title">Itaewon Class</div></div>
+    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkKksk5g9T4F5WNjhQI7ld__d48m6xC9_RtpBGG2ZnGht81VSdM1x5i4SdYtbKF_mSAQONiA&s=10" alt="Kingdom"><div class="movie-title">Kingdom</div></div>
+    <div class="movie-card"><img src="https://asianwiki.com/images/d/d9/Start-Up-CP1.jpg" alt="Start-Up"><div class="movie-title">StartUp</div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/6/6e/DescendantsoftheSun.jpg" alt="Descendants of the Sun"><div class="movie-title">Descendants of the Sun</div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/b/ba/You_Who_Came_From_the_Stars_Cover.jpg" alt="My Love From the Star"><div class="movie-title">My Love From the Star</div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/6/65/Boys_Over_Flowers_%28TV_series%29_poster.jpg" alt="Boys Over Flowers"><div class="movie-title">Boys Over Flowers</div></div>
+  </div>
+
+
+  <!-- Korean Movies -->
+  <h2 class="pl-5 text-2xl font-bold pt-5">Japan Movies</h2>
+  <div class="flex justify-start gap-5 flex-wrap jc-left pb-50 bg-gray-900">
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png" alt="Parasite"><div class="movie-title">Parasite</div></div>
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BMTAwNzNjYWItZmI0Ni00ZTcyLWIwNWMtZjlmNGMxZTEyYTJmXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Oldboy"><div class="movie-title">Oldboy</div></div>
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BMTkwOTQ4OTg0OV5BMl5BanBnXkFtZTgwMzQyOTM0OTE@._V1_.jpg" alt="Train to Busan"><div class="movie-title">Train to Busan</div></div>
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BOTllZDI1OGItOGUxNS00OGZhLWIzMjAtYzllZTY1YTA0ZmYwXkEyXkFqcGc@._V1_.jpg" alt="The Handmaiden"><div class="movie-title">The Handmaiden</div></div>
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BZGZjMDU2ODAtMzFlNy00MWU1LWE1YTEtYTFmZTE0ZmEyYjYxXkEyXkFqcGc@._V1_.jpg" alt="The Chaser"><div class="movie-title">The Chaser</div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/0/01/Salinui-chueok-south-korean-movie-poster-md.jpg" alt="Memories of Murder"><div class="movie-title">Memories of Murder</div></div>
+    <div class="movie-card"><img src="https://i.mydramalist.com/o7Y4Nc.jpg" alt="Pandora"><div class="movie-title">Pandora</div></div>
+  </div>
+
+
+ <h2 class="pl-5 text-2xl font-bold pt-5">Korean Movies</h2>
+  <div class="flex justify-start gap-5 flex-wrap jc-left pb-50 bg-gray-900">
+    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXj7fuqDMcq49p7EhmASQldsKkOQyv2Lwx8HC4YImM3S4WuyNqEJggwRebfYt3ZXd466qNkWHY06bg386ZDVKNZsglf354dzWYy51I3Ho&s=10" alt="The Presidents Barber"><div class="movie-title">The Presidents Barber</div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/7/7c/Yoo_Yeol%27s_Music_Album_poster.jpg" alt="Tune in For Love"><div class="movie-title">Tune in For Love</div></div>
+    <div class="movie-card"><img src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fencrypted-tbn0.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcS8CMiOm3j_CNsqr5uRg6l5fdfWiOm8oLp-3QpvqzdlEhJvV3lx&psig=AOvVaw1lcwNsIdQXMNYVV_C1K1nm&ust=1763434033634000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCNDi9eqV-JADFQAAAAAdAAAAABAE" alt="Seoul Searching "><div class="movie-title">Seoul Searching </div></div>
+    <div class="movie-card"><img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQZUzniPsZV7-1ljR1SS3br9Ulf_iTiLbgTJKcBAuCp1LVSPPr9" alt="Along With The Gods"><div class="movie-title">Along With The Gods</div></div>
+    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvojBETybmZgO48ZntZZsrNw-8E-QUqwCAuE3l64VFB6rYUG99zMATX8CMAtX10TWTUbfxCQ&s=10" alt="The Drug King"><div class="movie-title">The Drug King</div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/9/92/Steel_Rain_%28%EA%B0%95%EC%B2%A0%EB%B9%84%29.jpg" alt="Steel Rain "><div class="movie-title">Steel Rain </div></div>
+    <div class="movie-card"><img src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fencrypted-tbn3.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcQULbgFogXsq87LbMqKFpPIDbbuujNsVO87jXBs0jYhYsruXoDe&psig=AOvVaw1SC0GuzdfZNx0iVvYAC7Ip&ust=1763434172609000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCKDDj62W-JADFQAAAAAdAAAAABAE" alt="Lucid Dream"><div class="movie-title">Lucid Dream</div></div>
+  </div>
+
+
+<h2 class="pl-5 text-2xl font-bold pt-5">Chinese Movies</h2>
+ <div class="flex justify-start gap-5 flex-wrap jc-left pb-50 bg-gray-900">
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BM2I1MjFlZjktYjBkMy00MmE4LTljZDItNzA0MDY1OGRjYWQwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Creation of the Gods II: Demon Force"><div class="movie-title">Creation of the Gods II: Demon Force</div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b6/Ne_Zha_2_poster.jpg/250px-Ne_Zha_2_poster.jpg" alt="Nezha 2"><div class="movie-title">Nezha 2  </div></div>
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BOWYyM2MzMmQtNWNjNy00YzdhLWEyZmYtODA1NmU5NDcxMTAzXkEyXkFqcGc@._V1_.jpg" alt="Detective Chinatown 1900"><div class="movie-title">Detective Chinatown 1900</div></div>
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BZWNhYmI5NzEtZWMwMy00OTc0LTg0OGUtZGRhYjkyYjFkNWM2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Boonie Bears: Future Reborn"><div class="movie-title">Boonie Bears: Future Reborn</div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/70/Operation_Hadal_poster.jpeg/250px-Operation_Hadal_poster.jpeg" alt="Operation Hadal"><div class="movie-title">Operation Hadal </div></div>
+    <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/c/c0/MyBestBetPoster.jpg" alt="My Best Bet"><div class="movie-title">My Best Bet </div></div>
+    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BNGRkODgwNzEtOTJjOC00YWE2LTkwZTAtOTE1N2EyMDVjYWYxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="I Want To Be Boss"><div class="movie-title">I Want To Be Boss
+</div></div>
+  </div>
+ 
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
